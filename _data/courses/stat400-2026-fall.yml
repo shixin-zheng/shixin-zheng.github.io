@@ -273,16 +273,14 @@ schedule:
         day: "Tue"
         kind: lecture
         lecture: 22
-        pending: true
+        handwritten: /files/stat400/2026-fall/handwritten/lec22.pdf
+        title: "The mean and variance of a linear combination of random variables, and the covariance matrix; the mean and variance of the sample mean, derived from it; point estimators and point estimates (the difference of two means: iPhone versus Samsung battery life); two estimators of the variance, dividing by n − 1 or by n, and their expected values; unbiased estimators and bias, and an unbiased estimator with a wide spread versus a biased one with a narrow spread; estimating the endpoint of a uniform (Apple Watch water resistance): the largest observation is biased, while (n + 1)/n times it and twice the sample mean are unbiased"
       - date: 2026-12-03
         day: "Thu"
         kind: lecture
         lecture: 23
-        pending: true
-    hw:
-      id: HW10
-      posted: 2026-12-04
-      due: 2026-12-11
+        handwritten: /files/stat400/2026-fall/handwritten/lec23.pdf
+        title: "The minimum variance unbiased estimator; the mean squared error as variance plus squared bias, and the bias-variance trade-off; the method of moments: moments and sample moments, and matching them (the gamma distribution fitted to ten observations, the negative binomial, counting fish by capture-recapture), and where the method breaks down; maximum likelihood (how many of the ten candies in a jar are red, given three red in four draws); the likelihood function and the log trick (the exponential, from five observations); maximum likelihood for the endpoint of a uniform, where the likelihood peaks at the largest observation"
     quiz: "Quiz 9 · in discussion"
   - week: 15
     span: "Dec 7 – Dec 13"
@@ -297,6 +295,11 @@ schedule:
         kind: review
         lecture: 25
         title: "Review for the Final Exam"
+    hw:
+      id: HW10
+      posted: 2026-12-08
+      due: 2026-12-15
+      note: "HW10 goes out after class on Tuesday, Dec 8, so that it can include that day's lecture. It is due a week later, on Tuesday, Dec 15."
     quiz: "Quiz 10 · in discussion"
   - week: 16
     span: "Dec 21 – Dec 27"
