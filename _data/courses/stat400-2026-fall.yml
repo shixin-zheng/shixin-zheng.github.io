@@ -289,7 +289,8 @@ schedule:
         day: "Tue"
         kind: lecture
         lecture: 24
-        pending: true
+        handwritten: /files/stat400/2026-fall/handwritten/lec24.pdf
+        title: "Maximum likelihood for the binomial, by the log trick: the estimate is the observed proportion of successes; n heads in n tosses, where the likelihood keeps increasing and the estimate is 1; maximum likelihood for the normal with both parameters unknown, setting both partial derivatives to zero: the sample mean, and the variance that divides by n, which is biased; the 99% confidence interval for a normal mean with known standard deviation, derived from the standardized sample mean and the z-table; a 95% interval for a proportion from 100 Bernoulli trials, set up but not finished"
       - date: 2026-12-10
         day: "Thu"
         kind: review
@@ -298,8 +299,8 @@ schedule:
     hw:
       id: HW10
       posted: 2026-12-08
-      due: 2026-12-15
-      note: "HW10 goes out after class on Tuesday, Dec 8, so that it can include that day's lecture. It is due a week later, on Tuesday, Dec 15."
+      due: 2026-12-18
+      note: "HW10 went out after class on Tuesday, Dec 8, so that it could include that day's lecture. It is due Friday, Dec 18, to leave you more room in exam week."
     quiz: "Quiz 10 · in discussion"
   - week: 16
     span: "Dec 21 – Dec 27"
