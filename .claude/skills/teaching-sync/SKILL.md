@@ -18,7 +18,8 @@ from it, build into this repo.
 It compares every watched source against `teaching-src/sources.lock.json` and prints the
 group each change belongs to. "teaching sources unchanged — nothing to do" means stop.
 
-Fall 2026 is the exception: it publishes each lecture's topic only after that class, so
+A running course with `topics_as_taught` is the exception (Fall 2026 was one, until it was
+archived in December 2026): it publishes each lecture's topic only after that class, so
 its schedule goes stale with the calendar, not with the sources. When nothing has moved
 the script says so and rebuilds that course anyway — running a sync after a class is what
 puts the lecture's title, reading and handwritten scan on the page.
@@ -52,11 +53,12 @@ Anything the script only *reports* needs a human read before it goes live:
   user; never edit the CSV in `~/teaching` to match.
 - **A new term directory appeared** (e.g. `syllabus/2027-spring/`). That is a new course
   page: add an entry to `teaching-src/courses.json` and a `_teaching/<term>-<course>.md`
-  stub, and flip the finished term's `status` from `current` to `past`.
+  stub, and archive the finished term if that has not been done: `status: past`, drop
+  `topics_as_taught`, add `lectures_taught`.
 - **A new course** under `~/teaching/courses/`. Same pattern; `_data/courses/*.yml` is the
   contract, `_includes/course-schedule.html` renders whatever it finds.
 
-The Fall 2026 schedule is live: the instructor keeps the CSV in step with the class, and
+The schedule of a running term is live: the instructor keeps the CSV in step with the class, and
 this page is where the students read it. That is the reason the site exists as far as they
 are concerned, so treat a stale schedule as a bug, not a chore. Meeting time, room, section
 numbers, discussion times and TA come from the Testudo listing of 2026-08-27; office hours

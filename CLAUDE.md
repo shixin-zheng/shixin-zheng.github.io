@@ -77,7 +77,7 @@ typed notes' sections drifted out of step with what is actually taught, and a st
 beside a correct topic is worse than none; the CSV's `reading` column is read and dropped.
 The textbook line naming the book itself is fine.
 
-**Fall 2026 publishes each lecture as it is taught** (`topics_as_taught: true` in that
+**Fall 2026 published each lecture as it was taught** (`topics_as_taught: true` in that
 course's `meta`). A class still to come shows its number and "posted after class" —
 no title, no reading — however full the CSV and the typed notes are; exams, breaks and
 review sessions are still announced ahead. The per-lecture PDF in that column is the
@@ -86,6 +86,12 @@ instructor's **handwritten** scan, published by `copy-handwritten.py` once it la
 linked (`link_notes: false`), only the combined typed volume above the table. This makes
 the generated YAML depend on the day it was built, so `sync.py --apply` regenerates that
 course even when no source moved, and `SCHEDULE_TODAY=YYYY-MM-DD` reproduces any day.
+
+**No course is in session since Fall 2026 ended (final exam 2026-12-21).** Archiving a term
+means, in its `courses.json` entry: `status: past`, `topics_as_taught` removed (otherwise the
+page keeps promising notes "after that class"), and `lectures_taught` added. The home-page
+banner renders only a `current` course, so it returns by itself when the next term is
+registered; set `topics_as_taught: true` there if that term should run the same way.
 
 **The schedule of the course in session is live, not a draft.** The CSV in `~/teaching` is
 the calendar as actually taught, and publishing it is the reason the user keeps this site
