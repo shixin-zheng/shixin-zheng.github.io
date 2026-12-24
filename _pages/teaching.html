@@ -8,66 +8,52 @@ author_profile: true
 {% include base_path %}
 
 <p>
-  I am the instructor of record for STAT 400 / DATA 400, Applied Probability and Statistics I,
-  at the University of Maryland. Each course page carries the full semester schedule &mdash;
-  homework and exam dates for the whole term, and each lecture's topic and notes as the
-  class is taught &mdash; and the current course highlights the week we are in. Assignments,
-  grades and announcements live on ELMS; this site is the live calendar and the notes.
+  At the University of Maryland I teach STAT 400 / DATA 400, Applied Probability and
+  Statistics I, and, from Spring 2027, AMSC 460 / CMSC 460, Computational Methods. Each
+  course page carries the full semester schedule &mdash; homework and exam dates for the
+  whole term, and each lecture's topic and notes as the class is taught &mdash; and the
+  pages of the running term highlight the week we are in. Assignments, grades and
+  announcements live on ELMS; this site is the live calendar and the notes.
 </p>
 
-{% assign entries = site.teaching | sort: 'date' | reverse %}
-
-{% assign n_current = 0 %}
-{% assign n_past = 0 %}
-{% for entry in entries %}
-  {% assign c = site.data.courses[entry.course] %}
-  {% if c.status == 'current' %}{% assign n_current = n_current | plus: 1 %}{% else %}{% assign n_past = n_past | plus: 1 %}{% endif %}
-{% endfor %}
-
-{% if n_current > 0 %}
-<h2>This semester</h2>
-<ul class="course-list">
+{% assign entries = site.teaching | sort: 'date' %}
+{% assign groups = "current,upcoming,past" | split: "," %}
+{% for group in groups %}
+{% if group == 'past' %}{% assign entries = entries | reverse %}{% endif %}
+{% capture items %}
   {% for entry in entries %}
     {% assign c = site.data.courses[entry.course] %}
-    {% unless c.status == 'current' %}{% continue %}{% endunless %}
+    {% unless c.status == group %}{% continue %}{% endunless %}
     <li class="course-list__item">
       <span class="course-list__term">{{ c.term }}</span>
       <a class="course-list__title" href="{{ base_path }}{{ entry.url }}">{{ c.code }} &middot; {{ c.name }}</a>
-      <span class="course-list__live">live schedule</span>
+      {% if group == 'current' %}<span class="course-list__live">live schedule</span>{% endif %}
       <span class="course-list__meta">
-        {{ c.meetings }}{% if c.room and c.room != 'TBD' %}, {{ c.room }}{% endif %} &middot;
-        {{ c.schedule | size }} weeks &middot; lecture notes posted per lecture
-      </span>
-    </li>
-  {% endfor %}
-</ul>
-{% endif %}
-
-{% if n_past > 0 %}
-<h2>Previously</h2>
-<ul class="course-list">
-  {% for entry in entries %}
-    {% assign c = site.data.courses[entry.course] %}
-    {% if c.status == 'current' %}{% continue %}{% endif %}
-    <li class="course-list__item">
-      <span class="course-list__term">{{ c.term }}</span>
-      <a class="course-list__title" href="{{ base_path }}{{ entry.url }}">{{ c.code }} &middot; {{ c.name }}</a>
-      <span class="course-list__meta">
+        {% if group == 'past' %}
         {% if c.sections %}Sections {{ c.sections }} &middot; {% endif %}
         {% if c.lectures_taught %}{{ c.lectures_taught }} lectures &middot; {% endif %}
         {% if c.ta %}TAs: {{ c.ta }}{% endif %}
+        {% else %}
+        {{ c.meetings }}{% if c.room and c.room != 'TBD' %}, {{ c.room }}{% endif %} &middot;
+        {% if group == 'upcoming' %}first class {{ c.schedule.first.meetings.first.date | date: '%A, %B %-d' }}
+        {% else %}{{ c.schedule | size }} weeks &middot; lecture notes posted per lecture{% endif %}
+        {% endif %}
       </span>
     </li>
   {% endfor %}
-</ul>
+{% endcapture %}
+{% if items contains '<li' %}
+<h2>{% case group %}{% when 'current' %}This semester{% when 'upcoming' %}Next semester{% else %}Previously{% endcase %}</h2>
+<ul class="course-list">{{ items }}</ul>
 {% endif %}
+{% endfor %}
 
 <h2>Materials</h2>
 <p>
   The typed lecture notes for STAT 400 &mdash; 26 lectures, one PDF each plus a
   <a href="{{ base_path }}/files/stat400/notes/stat400-lecture-notes.pdf">combined volume</a> &mdash;
   follow Devore, <em>Probability and Statistics for Engineering and the Sciences</em>, 9th edition.
-  For the course in session, the handwritten notes from each class go up in that lecture's
+  For a course in session, the handwritten notes from each class go up in that lecture's
   row of the schedule once the class has been taught.
 </p>
 

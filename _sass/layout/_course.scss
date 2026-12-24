@@ -17,6 +17,10 @@
   --course-warn-soft: rgba(248, 148, 6, 0.1);
   --course-surface: rgba(0, 0, 0, 0.03);
   --course-surface-strong: rgba(0, 0, 0, 0.06);
+  /* Secondary text. The theme's own light gray is 1.8:1 on white, too faint for lecture
+     topics and homework dates; both values here are above 4.5:1 on page and card. */
+  --course-muted: #646a70;
+  --course-track: rgba(0, 0, 0, 0.12);
 }
 
 html[data-theme="dark"] {
@@ -26,6 +30,8 @@ html[data-theme="dark"] {
   --course-warn-soft: rgba(248, 148, 6, 0.16);
   --course-surface: rgba(255, 255, 255, 0.07);
   --course-surface-strong: rgba(255, 255, 255, 0.11);
+  --course-muted: #c9cdd1;
+  --course-track: rgba(255, 255, 255, 0.25);
 }
 
 .course__eyebrow {
@@ -33,7 +39,7 @@ html[data-theme="dark"] {
   font-size: $type-size-6;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--global-text-color-light);
+  color: var(--course-muted);
 }
 
 .course__tag {
@@ -55,7 +61,7 @@ html[data-theme="dark"] {
 .course__caveat,
 .course__footnote {
   font-size: $type-size-6;
-  color: var(--global-text-color-light);
+  color: var(--course-muted);
 }
 
 /* -------------------------------------------------------------- facts block */
@@ -87,7 +93,7 @@ html[data-theme="dark"] {
     font-size: 0.78em;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--global-text-color-light);
+    color: var(--course-muted);
   }
 
   dd {
@@ -121,14 +127,14 @@ html[data-theme="dark"] {
 
 .course-progress__count {
   font-size: $type-size-6;
-  color: var(--global-text-color-light);
+  color: var(--course-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .course-progress__track {
   height: 6px;
   border-radius: 3px;
-  background: var(--global-border-color);
+  background: var(--course-track);
   overflow: hidden;
 }
 
@@ -141,7 +147,7 @@ html[data-theme="dark"] {
   transition: width 0.6s ease-out;
 }
 
-.course-progress__next {
+.course-progress .course-progress__next {
   margin: 0.7em 0 0;
   font-size: $type-size-6;
 }
@@ -223,13 +229,13 @@ html[data-theme="dark"] {
 .course-week__span {
   display: block;
   font-size: 0.8em;
-  color: var(--global-text-color-light);
+  color: var(--course-muted);
 }
 
 .course-date__day {
   display: inline-block;
   width: 2.2em;
-  color: var(--global-text-color-light);
+  color: var(--course-muted);
 }
 
 .course-date__num { font-variant-numeric: tabular-nums; }
@@ -261,7 +267,7 @@ html[data-theme="dark"] {
   font-size: 0.8em;
   font-variant-numeric: tabular-nums;
   text-align: center;
-  color: var(--global-text-color-light);
+  color: var(--course-muted);
 }
 
 .course-lec__title { font-weight: 600; }
@@ -269,7 +275,7 @@ html[data-theme="dark"] {
 /* A lecture whose topic goes up after the class. */
 .course-lec__pending {
   font-style: italic;
-  color: var(--global-text-color-light);
+  color: var(--course-muted);
 }
 
 .course-lec__title--exam,
@@ -281,7 +287,7 @@ html[data-theme="dark"] {
 .course-lec__title--holiday {
   font-weight: normal;
   font-style: italic;
-  color: var(--global-text-color-light);
+  color: var(--course-muted);
 }
 
 .course-lec__note {
@@ -289,7 +295,7 @@ html[data-theme="dark"] {
   margin-top: 0.25em;
   font-size: 0.85em;
   font-style: italic;
-  color: var(--global-text-color-light);
+  color: var(--course-muted);
 }
 
 .course-lec__notes {
@@ -314,7 +320,7 @@ html[data-theme="dark"] {
 .course-hw__note {
   display: block;
   font-size: 0.85em;
-  color: var(--global-text-color-light);
+  color: var(--course-muted);
 }
 
 .course-hw__note { font-style: italic; margin-top: 0.25em; }
@@ -325,7 +331,7 @@ html[data-theme="dark"] {
   padding-top: 0.4em;
   border-top: 1px dotted var(--global-border-color);
   font-size: 0.85em;
-  color: var(--global-text-color-light);
+  color: var(--course-muted);
 }
 
 .course-hw__flag {
@@ -344,7 +350,7 @@ html[data-theme="dark"] {
   &[hidden] { display: none; }
 }
 
-.course-dash { color: var(--global-text-color-light); }
+.course-dash { color: var(--course-muted); }
 
 /* -------------------------------------------------------------- row states */
 
@@ -359,7 +365,7 @@ html[data-theme="dark"] {
 
 .course-row.is-past td,
 .course-row.is-past th {
-  color: var(--global-text-color-light);
+  color: var(--course-muted);
 }
 
 .course-row.is-past .course-lec__title { font-weight: normal; }
@@ -375,7 +381,7 @@ html[data-theme="dark"] {
 
 .course-row.is-today .col-date { font-weight: bold; }
 
-.col-hw.is-past { color: var(--global-text-color-light); }
+.col-hw.is-past { color: var(--course-muted); }
 
 /* --------------------------------------------------- stacked on small screens */
 
@@ -420,7 +426,7 @@ html[data-theme="dark"] {
       font-size: $type-size-7;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--global-text-color-light);
+      color: var(--course-muted);
     }
 
     .col-date {
@@ -428,7 +434,9 @@ html[data-theme="dark"] {
       font-weight: bold;
     }
 
-    .course-today-chip { display: inline-block; margin-left: 0.5em; }
+    /* :not, because this rule would otherwise outrank the [hidden] one above and mark
+       every class as today. */
+    .course-today-chip:not([hidden]) { display: inline-block; margin-left: 0.5em; }
 
     .course-row.is-current-week .col-week { box-shadow: none; }
   }
@@ -453,7 +461,7 @@ html[data-theme="dark"] {
   display: inline-block;
   min-width: 8em;
   font-size: $type-size-6;
-  color: var(--global-text-color-light);
+  color: var(--course-muted);
 }
 
 .course-list__title {
@@ -465,7 +473,7 @@ html[data-theme="dark"] {
   display: block;
   margin-top: 0.2em;
   font-size: $type-size-6;
-  color: var(--global-text-color-light);
+  color: var(--course-muted);
 }
 
 .course-list__live {
@@ -479,7 +487,15 @@ html[data-theme="dark"] {
   text-transform: uppercase;
 }
 
-/* ----------------------------------------------------------- home-page banner */
+/* ------------------------------------------------------------ home-page cards */
+
+/* One card per course in session, side by side where there is room. The space below
+   belongs to the cards, so a page whose cards are all hidden keeps no gap. */
+.course-banners {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(#{"min(17em, 100%)"}, 1fr));
+  column-gap: 1em;
+}
 
 .course-banner {
   margin: 0 0 1.8em;
@@ -488,6 +504,10 @@ html[data-theme="dark"] {
   border-left: 3px solid var(--course-accent);
   border-radius: $border-radius;
   background: var(--course-accent-soft);
+
+  /* The theme gives every <aside> a `display`, which outranks the browser's rule for
+     [hidden]; without this a card shows before its window opens. */
+  &[hidden] { display: none; }
 }
 
 .course-banner__row {
@@ -501,7 +521,7 @@ html[data-theme="dark"] {
   font-size: 0.78em;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--global-text-color-light);
+  color: var(--course-muted);
 }
 
 .course-banner__course {
@@ -509,15 +529,21 @@ html[data-theme="dark"] {
   text-decoration: none;
 }
 
-.course-banner__live {
-  margin: 0.35em 0 0.6em;
+/* Two classes, to outrank the theme's bottom margin on paragraphs. */
+.course-banner .course-banner__live {
+  margin: 0.35em 0 0.8em;
   font-size: 0.92em;
+}
+
+.course-banner__more {
+  display: block;
+  margin-top: 0.2em;
 }
 
 .course-banner__track {
   height: 4px;
   border-radius: 2px;
-  background: var(--global-border-color);
+  background: var(--course-track);
   overflow: hidden;
 }
 

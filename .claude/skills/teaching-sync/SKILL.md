@@ -36,7 +36,7 @@ Mechanical rebuilds, safe to run unattended:
 | --- | --- |
 | `syllabus/<term>/schedule.csv` | the course YAML under `_data/courses/` — this is the calendar the instructor edits |
 | `lectures/typed/**.tex`, `.sty` | the 26 per-lecture PDFs and the combined volume in `files/stat400/notes/`, plus the lecture titles the CSV leaves blank (titles only — Devore section numbers are never published) |
-| `lectures/<term>/pdf/Week*-Lec*.pdf` | the handwritten scans under `files/stat400/<term>/handwritten/` — the PDF the Fall 2026 schedule links per lecture |
+| `lectures/<term>/pdf/Week*-Lec*.pdf` | the handwritten scans under `files/<course>/<term>/handwritten/` — the PDF each schedule row links. **Everything in that directory is published** |
 
 The schedule CSV format is specified in `teaching-src/schedule-format.md`. Until a term has
 one in the teaching library, the website uses its own copy in `teaching-src/schedules/`;
@@ -54,15 +54,17 @@ Anything the script only *reports* needs a human read before it goes live:
 - **A new term directory appeared** (e.g. `syllabus/2027-spring/`). That is a new course
   page: add an entry to `teaching-src/courses.json` and a `_teaching/<term>-<course>.md`
   stub, and archive the finished term if that has not been done: `status: past`, drop
-  `topics_as_taught`, add `lectures_taught`.
+  `topics_as_taught`, add `lectures_taught`. If the term is already registered (both Spring
+  2027 courses are), its placeholder text goes away by itself on the first `--apply` after
+  `schedule.csv` has a homework or an exam in it.
 - **A new course** under `~/teaching/courses/`. Same pattern; `_data/courses/*.yml` is the
   contract, `_includes/course-schedule.html` renders whatever it finds.
 
 The schedule of a running term is live: the instructor keeps the CSV in step with the class, and
 this page is where the students read it. That is the reason the site exists as far as they
 are concerned, so treat a stale schedule as a bug, not a chore. Meeting time, room, section
-numbers, discussion times and TA come from the Testudo listing of 2026-08-27; office hours
-are not set yet.
+numbers and discussion times come from Testudo; a fact still marked TBA in `courses.json` is
+one to ask the user for.
 
 ## 4. Publish
 
@@ -75,7 +77,7 @@ reporting done:
 
 ```bash
 gh run list --repo shixin-zheng/shixin-zheng.github.io --limit 1
-curl -s -o /dev/null -w '%{http_code}\n' https://shixin-zheng.github.io/teaching/2026-fall-stat400/
+curl -s -o /dev/null -w '%{http_code}\n' https://shixin-zheng.github.io/teaching/2027-spring-stat400/
 ```
 
 ## Reporting back

@@ -13,14 +13,14 @@ push the result.
 State lives in teaching-src/sources.lock.json: one sha256 per watched source file.
 Sources are read-only here; nothing is ever written back into ~/teaching.
 
-Watched sources and what they drive:
+Watched sources (in every course directory) and what they drive:
 
   schedule     syllabus/<term>/schedule.csv  ->  _data/courses/*.yml
                The editable calendar. Whatever is in the teaching library wins over the
                copy kept in teaching-src/schedules/.
-  handwritten  lectures/<term>/pdf/Week*-Lec*.pdf  ->  files/stat400/<term>/handwritten/
+  handwritten  lectures/<term>/pdf/Week*-Lec*.pdf  ->  files/<course>/<term>/handwritten/
                Only for courses that opt in via handwritten_src in courses.json.
-  typed notes  lectures/typed/**.tex,.sty   ->  files/stat400/notes/*.pdf, and the
+  typed notes  STAT400/lectures/typed/**    ->  files/stat400/notes/*.pdf, and the
                                                 lecture titles/readings the schedule
                                                 leaves blank
   as-taught    syllabus/<term>/schedule-as-taught.csv  ->  reported only; the older
@@ -43,17 +43,17 @@ import sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 TEACHING = pathlib.Path(os.environ.get("TEACHING_ROOT", pathlib.Path.home() / "teaching"))
-STAT400 = TEACHING / "courses/STAT400"
+COURSES = TEACHING / "courses"
+TYPED = COURSES / "STAT400/lectures/typed"   # the only typed-notes project the site builds
 LOCK = REPO / "teaching-src/sources.lock.json"
 
 # group -> list of source files (missing files are simply absent from the scan)
 GROUPS = {
-    "schedule": sorted(STAT400.glob("syllabus/*/schedule.csv")),
-    "handwritten": sorted(STAT400.glob("lectures/*/pdf/*.pdf")),
-    "typed-notes": sorted(STAT400.glob("lectures/typed/**/*.tex")) +
-                   sorted(STAT400.glob("lectures/typed/**/*.sty")),
-    "as-taught": sorted(STAT400.glob("syllabus/*/schedule-as-taught.csv")),
-    "syllabus": sorted(STAT400.glob("syllabus/*/*.pdf")),
+    "schedule": sorted(COURSES.glob("*/syllabus/*/schedule.csv")),
+    "handwritten": sorted(COURSES.glob("*/lectures/*/pdf/*.pdf")),
+    "typed-notes": sorted(TYPED.glob("**/*.tex")) + sorted(TYPED.glob("**/*.sty")),
+    "as-taught": sorted(COURSES.glob("*/syllabus/*/schedule-as-taught.csv")),
+    "syllabus": sorted(COURSES.glob("*/syllabus/*/*.pdf")),
 }
 
 
@@ -103,7 +103,7 @@ def main() -> int:
     ap.add_argument("--push", action="store_true", help="commit and push if anything changed")
     args = ap.parse_args()
 
-    if not STAT400.exists():
+    if not COURSES.exists():
         print(f"teaching library not found at {TEACHING}", file=sys.stderr)
         return 1
 
@@ -120,8 +120,8 @@ def main() -> int:
 
     if not changes:
         print("teaching sources unchanged.\n"
-              f"note: {', '.join(dated)} publishes each lecture's topic after that class,\n"
-              "      so its schedule is rebuilt from today's date.")
+              "note: these publish each lecture's topic after that class, so they are rebuilt\n"
+              f"      from today's date: {', '.join(dated)}")
 
     for group, d in changes.items():
         print(f"\n{group}:")

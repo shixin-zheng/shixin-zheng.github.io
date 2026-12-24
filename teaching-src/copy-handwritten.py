@@ -3,7 +3,8 @@
 
 Source files are the iPad exports kept in the teaching library, named
 `Week<W>-Lec<N>.pdf`. They are copied — never moved or rewritten — to
-files/stat400/<term>/handwritten/lec<NN>.pdf, which is what the schedule links to.
+files/<course>/<term>/handwritten/lec<NN>.pdf, which is what the schedule links to.
+Everything in that source directory whose name carries a lecture number is published.
 
 Courses opt in through `handwritten_src` in teaching-src/courses.json. A course whose
 source directory does not exist yet is simply skipped, so this can run all semester while

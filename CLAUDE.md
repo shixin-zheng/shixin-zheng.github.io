@@ -59,8 +59,10 @@ would run the same script daily via launchd; it is deliberately **not installed*
 | `_data/courses/*.yml` | one file per course-semester, consumed by the templates. Generated — never hand-edit |
 | `teaching-src/gen_courses.py` | CSV + courses.json + typed notes → those YAMLs |
 | `teaching-src/build-stat400-notes.sh` | 26 per-lecture PDFs + combined volume → `files/stat400/notes/` |
-| `teaching-src/copy-handwritten.py` | the instructor's handwritten scans → `files/stat400/<term>/handwritten/`, which is what the Fall 2026 schedule links |
-| `_includes/course-schedule.html` | renders any course YAML; the progress/today/due-soon logic is client-side JS so it stays right between builds |
+| `teaching-src/copy-handwritten.py` | the instructor's handwritten scans → `files/<course>/<term>/handwritten/`, which is what the schedule rows link |
+| `_includes/course-schedule.html` | renders any course YAML |
+| `_includes/course-banner.html` | home-page cards, one per course that is not over |
+| `assets/js/courses.js` | progress, today, due-soon and home-page card logic; runs in the browser so it stays right between builds |
 | `_layouts/course.html`, `_sass/layout/_course.scss` | page shell and styling |
 | `_teaching/<term>-<course>.md` | thin stub: `layout: course` + `course:` key into `_data/courses/` |
 
@@ -77,23 +79,38 @@ typed notes' sections drifted out of step with what is actually taught, and a st
 beside a correct topic is worse than none; the CSV's `reading` column is read and dropped.
 The textbook line naming the book itself is fine.
 
-**Fall 2026 published each lecture as it was taught** (`topics_as_taught: true` in that
-course's `meta`). A class still to come shows its number and "posted after class" —
-no title, no reading — however full the CSV and the typed notes are; exams, breaks and
-review sessions are still announced ahead. The per-lecture PDF in that column is the
-instructor's **handwritten** scan, published by `copy-handwritten.py` once it lands in
-`~/teaching/courses/STAT400/lectures/2026-fall/pdf/`; the typed per-lecture PDFs are not
-linked (`link_notes: false`), only the combined typed volume above the table. This makes
-the generated YAML depend on the day it was built, so `sync.py --apply` regenerates that
-course even when no source moved, and `SCHEDULE_TODAY=YYYY-MM-DD` reproduces any day.
+**A running term publishes each lecture as it is taught** (`topics_as_taught: true` in the
+course's `meta`; Fall 2026 did, and both Spring 2027 courses are set up to). A class still
+to come shows its number and "posted after class" — no title, no reading — however full the
+CSV and the typed notes are; exams, breaks and review sessions are still announced ahead.
+The per-lecture PDF in that column is the instructor's **handwritten** scan, published by
+`copy-handwritten.py` once it lands in `~/teaching/courses/<C>/lectures/<term>/pdf/`; the
+typed per-lecture PDFs are not linked (`link_notes: false`), only the combined typed volume
+above the table. This makes the generated YAML depend on the day it was built, so
+`sync.py --apply` regenerates those courses even when no source moved, and
+`SCHEDULE_TODAY=YYYY-MM-DD` reproduces any day.
 
-**No course is in session since Fall 2026 ended (final exam 2026-12-21).** Archiving a term
-means, in its `courses.json` entry: `status: past`, `topics_as_taught` removed (otherwise the
-page keeps promising notes "after that class"), and `lectures_taught` added. The home-page
-banner renders only a `current` course, so it returns by itself when the next term is
-registered; set `topics_as_taught: true` there if that term should run the same way. It
-shows only the first `current` course it finds: a term with two courses (Spring 2027) needs
-`_includes/course-banner.html` extended first.
+**Life of a term.** Register each course as `status: current` in `courses.json`, with a
+`_teaching/` stub. The rest follows from the dates:
+
+- Before `first_day`, `gen_courses.py` publishes it as `upcoming` ("Next semester" on
+  `/teaching/`).
+- While `~/teaching` has no `schedule.csv` for the term, the copy in `teaching-src/schedules/`
+  stands in. While the calendar in use has no homework and no exam, only class dates, the page
+  is marked as a placeholder and the rest reads "to be announced". The mark goes away on the
+  first sync after one is filled in.
+- The home-page card appears a week before the first class and goes away after the last
+  meeting, with no build needed.
+- Archiving is the manual step: `status: past`, drop `topics_as_taught` (otherwise the page
+  keeps promising notes "after that class"), add `lectures_taught`.
+
+**Spring 2027 has two courses**, STAT 400 / DATA 400 and AMSC 460 / CMSC 460, set up as
+placeholders on 2026-12-24. Times, rooms and sections are from Testudo that day; what
+`courses.json` marks TBA is not known yet.
+
+**No inline scripts.** `_layouts/compress.html` joins each page into one line, so a `//`
+comment in an inline `<script>` disables everything after it. That is why the week highlight,
+progress bar and due-soon flags never ran in Fall 2026. Page scripts go in `assets/js/`.
 
 **The schedule of the course in session is live, not a draft.** The CSV in `~/teaching` is
 the calendar as actually taught, and publishing it is the reason the user keeps this site
@@ -137,6 +154,9 @@ and usually `files/CV_Shixin_Zheng.pdf`.
 
 ## Local preview
 
-The system Ruby (2.6) has no Jekyll installed, so there is no working local preview yet.
-Either `bundle install` with a newer Ruby, or use `docker-compose up` (see `Dockerfile`),
-before promising a rendered check.
+The system Ruby (2.6) has no Jekyll. What works without touching the system (2026-12-24):
+Ruby 3.1 from conda-forge via micromamba in a temporary directory, with the conda compiler
+names symlinked to the Xcode ones; `bundle install` there; then build a copy of this repo with
+an extra config file that sets `url: ""`. Always build with `JEKYLL_ENV=production`: the
+development environment skips `compress.html` and hides the bugs it causes. Check course pages
+in a real browser, at phone width too, with the date faked to mid-semester.

@@ -21,6 +21,11 @@ therefore depends on the day it is generated — SCHEDULE_TODAY overrides that.
 A course whose meta names a `notes_pdf` also gets `notes_updated`, the date that PDF
 last changed, which the course page shows next to the notes link.
 
+Two things are worked out here rather than written in courses.json. A `current` course is
+published as `upcoming` until its `first_day`. And a course that is not over but whose
+calendar has no homework and no exam in it yet, only class dates, is published with
+`placeholder: true`; the flag goes away by itself on the first run after one is filled in.
+
     ./teaching-src/gen_courses.py            # rebuild every course
     ./teaching-src/gen_courses.py stat400-2026-fall
 """
@@ -141,6 +146,12 @@ def build(key: str, spec: dict, lectures: dict[int, tuple[str, str]]) -> pathlib
     # reading, whatever the CSV and the typed notes say. Regenerating on a later day
     # is what puts them up, so this output is only as current as the last sync.
     as_taught, now = bool(meta.get("topics_as_taught")), today()
+    if meta["status"] == "current" and now < dt.date.fromisoformat(meta["first_day"]):
+        meta["status"] = "upcoming"
+    placeholder = meta["status"] != "past" and not any(
+        r["hw"] or r["kind"] in ("exam", "final") for r in rows)
+    if placeholder:
+        meta["placeholder"] = True
     out = [
         f"# {meta['code']} \u2014 {meta['term']}",
         "#",
@@ -176,8 +187,10 @@ def build(key: str, spec: dict, lectures: dict[int, tuple[str, str]]) -> pathlib
             title = r["topic"]
             # A lecture that has not happened yet: nothing to say about it beyond its
             # number. Exams, breaks and review sessions are calendar facts and are
-            # announced ahead of time, so they keep their titles.
-            pending = as_taught and r["kind"] == "lecture" and date > now
+            # announced ahead of time, so they keep their titles. On a placeholder
+            # calendar a lecture without a topic stays pending even after its date.
+            pending = r["kind"] == "lecture" and (
+                (as_taught and date > now) or (placeholder and not title))
             if r["lecture"].isdigit():
                 n = int(r["lecture"])
                 # Only courses that follow the typed notes' own lecture numbering may

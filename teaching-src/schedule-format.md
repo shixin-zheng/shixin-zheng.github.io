@@ -13,7 +13,9 @@ it into the published schedule table).
 e.g. `~/teaching/courses/STAT400/syllabus/2026-fall/schedule.csv`. When that file exists it
 wins; until it does, the website falls back to its own copy in
 `teaching-src/schedules/<course>-<term>.csv`, which is the same format and can be used as a
-starting point.
+starting point. For a term that is not over, the page is marked as a placeholder until the
+calendar has a homework or an exam in it. Once it has homework, a class week without any is
+published as "no new homework", so enter the whole term's homework at once.
 
 **Columns** — the header row must be exactly:
 
@@ -27,7 +29,7 @@ week,date,kind,lecture,topic,reading,hw,hw_posted,hw_due,quiz,note
 | `date` | yes | `YYYY-MM-DD`, the day of that meeting |
 | `kind` | yes | one of `lecture`, `review`, `exam`, `final`, `holiday` |
 | `lecture` | for lectures | lecture number. Also picks the notes PDF (`lec07.pdf` for `7`) |
-| `topic` | no | lecture title. Blank → taken from the typed notes for that lecture number |
+| `topic` | no | lecture title, written in as the class is taught. A blank is filled from the typed notes only for a course with `notes_numbering` on, which no term has now (see Rules) |
 | `reading` | no | **not published.** The website prints no Devore section numbers; the column is still read, so it can stay in the file as the instructor's own reference |
 | `hw` | no | assignment name, e.g. `HW3`. Put it on any one row of the week; it renders once for the whole week |
 | `hw_posted` | no | `YYYY-MM-DD` |
@@ -51,8 +53,8 @@ week,date,kind,lecture,topic,reading,hw,hw_posted,hw_due,quiz,note
 - A course marked `topics_as_taught` publishes a lecture's topic only once that class has
   been taught — before then the row shows the lecture number and "posted after class",
   whatever this file says. Exams, breaks and `review` sessions are announced ahead of time
-  and are not held back. Fall 2026 works this way, because its lecture notes are
-  handwritten and go up after each class.
+  and are not held back. Fall 2026 worked this way and both Spring 2027 courses are set up
+  to, because the lecture notes are handwritten and go up after each class.
 - Devore section numbers are not published anywhere on the site: they drifted out of step
   with what is actually taught, and a wrong reading next to a right topic is worse than no
   reading at all. That includes prose — a `note` naming sections still prints as written,
@@ -80,9 +82,8 @@ week,date,kind,lecture,topic,reading,hw,hw_posted,hw_due,quiz,note
 7,2026-10-13,holiday,,Fall Break — no class,,,,,,
 ```
 
-Rows 1–4 leave `topic` blank on purpose: the website fills it from the typed lecture
-notes, so revising a lecture title in the notes updates the schedule too — for Fall 2026,
-on the day each of those classes is taught.
+Rows 1–4 leave `topic` blank because those classes have not been taught yet; fill each one
+in after its class.
 
 **Publishing**
 
