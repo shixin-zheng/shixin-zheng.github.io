@@ -10,7 +10,7 @@ redirect_from:
 
 {% include base_path %}
 
-**[Download CV (PDF)](/files/CV_Shixin_Zheng.pdf)** — last updated October 2026.
+**[Download CV (PDF)](/files/CV_Shixin_Zheng.pdf)** — last updated December 2026.
 
 Education
 ======
@@ -37,6 +37,7 @@ Teaching
 Talks
 ======
 * Invited speaker, *Mathematics of Dynamical Systems in Modern Machine Learning*, Brin Mathematics Research Center, University of Maryland, September 9–11, 2026
+* Poster (presented by Minghan Yu), *DC–Maryland–Virginia Section of SIAM Annual Meeting 2026*, George Mason University, Arlington, VA, November 20, 2026
 * Poster, *New Trends in Scientific Computing*, IPAM, UCLA, April 2022
 
 Service
