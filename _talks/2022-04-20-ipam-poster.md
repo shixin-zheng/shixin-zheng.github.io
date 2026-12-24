@@ -1,7 +1,7 @@
 ---
 title: "Poster, New Trends in Scientific Computing"
 collection: talks
-type: "Poster presentation"
+type: "Poster"
 permalink: /talks/2022-04-20-ipam-poster
 venue: "Institute for Pure and Applied Mathematics (IPAM), UCLA"
 date: 2022-04-20

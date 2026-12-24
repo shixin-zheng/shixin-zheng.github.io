@@ -91,7 +91,9 @@ course even when no source moved, and `SCHEDULE_TODAY=YYYY-MM-DD` reproduces any
 means, in its `courses.json` entry: `status: past`, `topics_as_taught` removed (otherwise the
 page keeps promising notes "after that class"), and `lectures_taught` added. The home-page
 banner renders only a `current` course, so it returns by itself when the next term is
-registered; set `topics_as_taught: true` there if that term should run the same way.
+registered; set `topics_as_taught: true` there if that term should run the same way. It
+shows only the first `current` course it finds: a term with two courses (Spring 2027) needs
+`_includes/course-banner.html` extended first.
 
 **The schedule of the course in session is live, not a draft.** The CSV in `~/teaching` is
 the calendar as actually taught, and publishing it is the reason the user keeps this site

@@ -31,13 +31,13 @@ See the [publications list](/) on the home page, or my [Google Scholar profile](
 Teaching
 ======
 * Instructor of record, University of Maryland:
-  * STAT 400 / DATA 400 (Applied Probability and Statistics I), Fall 2025 and Fall 2026
+  * STAT 400 / DATA 400 (Applied Probability and Statistics I), Fall 2025, Spring 2026, and Fall 2026
 * Teaching assistant, Purdue University, 2018–2025
 
 Talks
 ======
 * Invited speaker, *Mathematics of Dynamical Systems in Modern Machine Learning*, Brin Mathematics Research Center, University of Maryland, September 9–11, 2026
-* Poster (presented by Minghan Yu), *DC–Maryland–Virginia Section of SIAM Annual Meeting 2026*, George Mason University, Arlington, VA, November 20, 2026
+* Poster, *DC–Maryland–Virginia Section of SIAM Annual Meeting 2026*, George Mason University, Arlington, VA, November 20, 2026
 * Poster, *New Trends in Scientific Computing*, IPAM, UCLA, April 2022
 
 Service
