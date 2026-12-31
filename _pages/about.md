@@ -45,8 +45,8 @@ My research interests lie in computational optimization, with a focus on both th
 
 **Conference papers**
 
-3. **S. Zheng**\*, L. Liang\*, and H. Yang. *PAPF: Phase-Aware Polynomial Filtering for Fixed-Point Acceleration.*  
-   Accepted at the *International Conference on Learning Representations (ICLR)*, 2027. (\*Equal contribution.)  
+3. **S. Zheng**, L. Liang, and H. Yang. *PAPF: Phase-Aware Polynomial Filtering for Fixed-Point Acceleration.*  
+   Accepted at the *International Conference on Learning Representations (ICLR)*, 2027.  
    [arXiv:2612.41684](https://arxiv.org/abs/2612.41684)
 
 **Preprints**
