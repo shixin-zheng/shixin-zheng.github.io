@@ -131,6 +131,10 @@ topics and lecture notes.
   keys under `publication_category` in `_config.yml` (`manuscripts`, `preprints`,
   `conferences`, `books`); a category not listed there silently disappears from
   `/publications/`.
+  The page prints "Published in *venue*, year of `date`". For a paper that is accepted but not
+  published yet, set `venue_label` (e.g. `'Accepted at the'`) and `venue_year`; remove both, and
+  "accepted" in `citation`, once it is out. PAPF (ICLR 2027, April 26–30, 2027) is in this state;
+  the home page and the CV say "Accepted at" too.
 - `_pages/teaching.html` — course index, built from the `_teaching` collection.
 - `_talks/` — one file per talk.
 - `_config.yml` — identity, social links, collection settings.
@@ -143,6 +147,9 @@ and usually `files/CV_Shixin_Zheng.pdf`.
 - American English throughout (see the user's global preferences).
 - Author name is bolded as `**S. Zheng**` in the about-page publication list.
 - Publications carry DOI/journal links when published, arXiv links always.
+- This repo is public: commit with a GitHub noreply address
+  (`git -c user.name='Shixin Zheng' -c user.email='128551482+shixin-zheng@users.noreply.github.com' commit`),
+  not the machine's default identity.
 - The public CV (`cv-src/CV_Shixin_Zheng.tex`) is deliberately shorter than the NIW CV in
   `~/research`: it omits research funding, citation metrics, the dissertation entry, and
   technical skills. Keep the facts consistent between the two, not the section lists.

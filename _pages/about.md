@@ -43,16 +43,22 @@ My research interests lie in computational optimization, with a focus on both th
    *Journal of Computational and Applied Mathematics*, 451:116053, 2024.  
    [journal](https://doi.org/10.1016/j.cam.2024.116053) / [arXiv:2302.04974](https://arxiv.org/abs/2302.04974)
 
+**Conference papers**
+
+3. **S. Zheng**\*, L. Liang\*, and H. Yang. *PAPF: Phase-Aware Polynomial Filtering for Fixed-Point Acceleration.*  
+   Accepted at the *International Conference on Learning Representations (ICLR)*, 2027. (\*Equal contribution.)  
+   [arXiv:2612.41684](https://arxiv.org/abs/2612.41684)
+
 **Preprints**
 
-3. **S. Zheng** and X. Zhang. *Riemannian Hessian analysis of Sobolev gradient flows for the Gross–Pitaevskii ground state problem.*  
+4. **S. Zheng** and X. Zhang. *Riemannian Hessian analysis of Sobolev gradient flows for the Gross–Pitaevskii ground state problem.*  
    [arXiv:2610.12833](https://arxiv.org/abs/2610.12833), 2026.
 
-4. J. Li, **S. Zheng**, and X. Zhang. *Global convergence of an efficient splitting method for the defocusing Gross–Pitaevskii ground state problem.*  
+5. J. Li, **S. Zheng**, and X. Zhang. *Global convergence of an efficient splitting method for the defocusing Gross–Pitaevskii ground state problem.*  
    [arXiv:2609.13509](https://arxiv.org/abs/2609.13509), 2026.
 
-5. **S. Zheng**, Y. Wang, and H. Yang. *Global Convergence and Error Propagation in Neural Gradient Flows: A Riemannian Optimization Framework.*  
+6. **S. Zheng**, Y. Wang, and H. Yang. *Global Convergence and Error Propagation in Neural Gradient Flows: A Riemannian Optimization Framework.*  
    [arXiv:2605.27779](https://arxiv.org/abs/2605.27779), 2026. Under review.
 
-6. T. Yu, **S. Zheng**, J. Lu, G. Menon, and X. Zhang. *Riemannian Langevin Monte Carlo schemes for sampling PSD matrices with fixed rank.*  
+7. T. Yu, **S. Zheng**, J. Lu, G. Menon, and X. Zhang. *Riemannian Langevin Monte Carlo schemes for sampling PSD matrices with fixed rank.*  
    [arXiv:2309.04072](https://arxiv.org/abs/2309.04072), 2023.
